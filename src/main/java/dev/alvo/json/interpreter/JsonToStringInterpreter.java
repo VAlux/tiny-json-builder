@@ -33,7 +33,7 @@ public class JsonToStringInterpreter implements Interpreter<String> {
 
   private <T extends JsonValue<?>> Optional<String> interpret(T value) {
     if (value instanceof JsonString string) {
-      return Optional.of("\"" + string.value() + "\"");
+      return Optional.of("\"" + escapeString(string.value()) + "\"");
     }
 
     if (value instanceof JsonNumber number) {
@@ -56,6 +56,34 @@ public class JsonToStringInterpreter implements Interpreter<String> {
       return guardedValue.flatMap(this::interpret);
     }
 
+    if (value instanceof JsonNull) {
+      return Optional.of("null");
+    }
+
     throw new IllegalArgumentException("Unsupported value type: " + value.getClass());
+  }
+
+  private static String escapeString(String s) {
+    StringBuilder sb = new StringBuilder(s.length() + 16);
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      switch (c) {
+        case '\\' -> sb.append("\\\\");
+        case '"' -> sb.append("\\\"");
+        case '\b' -> sb.append("\\b");
+        case '\f' -> sb.append("\\f");
+        case '\n' -> sb.append("\\n");
+        case '\r' -> sb.append("\\r");
+        case '\t' -> sb.append("\\t");
+        default -> {
+          if (c < 0x20) {
+            sb.append(String.format("\\u%04x", (int) c));
+          } else {
+            sb.append(c);
+          }
+        }
+      }
+    }
+    return sb.toString();
   }
 }

@@ -107,3 +107,9 @@ will result into (guarded predicate removes field from the resulting json):
   "regular": "displayed"
 }
 ```
+
+### Additional
+
+- String values are JSON-escaped during interpretation.
+- `nullValue()` is supported to emit JSON nulls.
+- Convenience `field` overloads accept native `String`, `Number`, and `Boolean` values.

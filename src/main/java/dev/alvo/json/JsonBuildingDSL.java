@@ -43,6 +43,10 @@ public final class JsonBuildingDSL {
     return new JsonBoolean(value);
   }
 
+  public static JsonNull nullValue() {
+    return new JsonNull();
+  }
+
   public static <T extends JsonValue<?>> JsonObject object(String key, T value) {
     return new JsonObject(json(field(key, value)));
   }
@@ -53,6 +57,23 @@ public final class JsonBuildingDSL {
 
   public static Json json(Collection<JsonField<?>> fields) {
     return new Json(fields.stream().collect(Collectors.toMap(JsonField::key, JsonField::value)));
+  }
+
+  // Ergonomic overloads
+  public static JsonField<JsonString> field(String key, String value) {
+    return field(key, string(value));
+  }
+
+  public static JsonField<JsonNumber> field(String key, Number value) {
+    return field(key, number(value));
+  }
+
+  public static JsonField<JsonBoolean> field(String key, Boolean value) {
+    return field(key, bool(value));
+  }
+
+  public static JsonField<JsonObject> field(String key, Json value) {
+    return field(key, new JsonObject(value));
   }
 
   public static <T extends JsonValue<?>, R> List<T> forEach(Collection<R> items, Function<R, T> supplier) {
