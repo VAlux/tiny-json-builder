@@ -13,6 +13,10 @@ public record Json(Map<String, ? extends JsonValue<?>> entries) {
   public record JsonBoolean(Boolean value) implements JsonValue<Boolean> {}
   public record JsonObject(Json value) implements JsonValue<Json> {}
   public record JsonArray(List<JsonValue<?>> value) implements JsonValue<List<JsonValue<?>>> {}
+  public record JsonNull() implements JsonValue<Void> {
+    @Override
+    public Void value() { return null; }
+  }
   //@formatter:on
 
   public record GuardedJsonValue<V, T extends JsonValue<V>>(T jsonValue, Predicate<V> predicate)
@@ -45,4 +49,3 @@ public record Json(Map<String, ? extends JsonValue<?>> entries) {
     }
   }
 }
-
